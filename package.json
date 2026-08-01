@@ -6,6 +6,7 @@
   "scripts": {
     "studio": "remotion studio",
     "stills": "node scripts/stills.mjs",
+    "assemble": "node scripts/assemble.mjs",
     "render:overlay": "remotion render --muted --image-format=png --pixel-format=yuva444p10le --codec=prores --prores-profile=4444 Overlay out/overlay.mov",
     "render:overlay-webm": "remotion render --muted --image-format=png --pixel-format=yuva420p --codec=vp9 Overlay out/overlay.webm",
     "render:c2": "remotion render --muted --codec=h264 C2-TemplateGrid out/c2-template-grid.mp4",

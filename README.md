@@ -74,15 +74,43 @@ fallback (VP9 / WebM, `yuva420p`, single local pass).
 
 ---
 
-## Assembly in CapCut
+## Assembly
+
+Two ways to get to the finished video. They produce the same thing — CapCut is
+easier to eyeball, the script is repeatable and survives a re-render of any
+single cue.
+
+### Headless, in one command
+
+```bash
+npm run render:all
+npm run assemble -- path/to/footage.mp4        # → out/final.mp4
+```
+
+`scripts/assemble.mjs` lays the four cutaways over the footage at their
+in-points, composites the transparent overlay at 0:40, applies the 0:50–0:57
+desaturation, and copies the audio across untouched. It prefers
+`out/overlay.mov` and falls back to `out/overlay.webm`.
+
+Needs a full `ffmpeg` on PATH — the build bundled with Remotion is stripped
+down and has no `overlay` or `hue` filter.
+
+The placement table at the top of that file must stay in step with
+`src/cues.ts`: `cues.ts` decides what gets rendered, `assemble.mjs` decides
+where it lands.
+
+### By hand, in CapCut
 
 1. Import `out/overlay.mov` → top layer, position at **0:40**.
 2. Import each cutaway → layer above the footage at its in-point. Audio stays
    on the original footage track underneath — **do not cut the audio**, the
    speaker's voice continues under every cutaway.
 3. Apply the **0:50–0:57 desaturation** to the footage track: down to roughly
-   20% saturation on "طعمها بايخ" for four seconds, then restore. This is an
-   editor note, not a graphic — there is nothing to render for it.
+   20% saturation on "طعمها بايخ", then restore. This is an editor note, not a
+   graphic — there is nothing to render for it. (The spec gives both a
+   0:50–0:57 range and a duration of "four seconds", which disagree; the
+   explicit range is what's implemented. `DESAT_OUT` in `scripts/assemble.mjs`
+   if four was the intent.)
 4. Export.
 
 If a cutaway or the overlay shows a black box instead of alpha, the pixel
