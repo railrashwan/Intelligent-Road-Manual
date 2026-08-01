@@ -1,0 +1,30 @@
+{
+  "name": "kfaya-baa-overlay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion overlay + cutaway graphics for the \"كفاية بقى\" vertical video",
+  "scripts": {
+    "studio": "remotion studio",
+    "stills": "node scripts/stills.mjs",
+    "render:overlay": "remotion render --image-format=png --pixel-format=yuva444p10le --codec=prores --prores-profile=4444 Overlay out/overlay.mov",
+    "render:overlay-webm": "remotion render --image-format=png --pixel-format=yuva420p --codec=vp9 Overlay out/overlay.webm",
+    "render:c2": "remotion render --codec=h264 C2-TemplateGrid out/c2-template-grid.mp4",
+    "render:c5": "remotion render --codec=h264 C5-ParodyList out/c5-parody-list.mp4",
+    "render:c9": "remotion render --codec=h264 C9-ViewsVsValue out/c9-views-vs-value.mp4",
+    "render:c10": "remotion render --codec=h264 C10-ValueBuried out/c10-value-buried.mp4",
+    "render:cutaways": "npm run render:c2 && npm run render:c5 && npm run render:c9 && npm run render:c10",
+    "render:all": "npm run render:overlay && npm run render:cutaways",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.503",
+    "@remotion/google-fonts": "4.0.503",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.503"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "typescript": "5.8.2"
+  }
+}
