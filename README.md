@@ -59,7 +59,12 @@ remotion render --image-format=png --pixel-format=yuva444p10le \
   --codec=prores --prores-profile=4444 Overlay out/overlay.mov
 ```
 
-`--image-format=png` and `yuva444p10le` are both required for alpha. Before
+`--image-format=png` and `yuva444p10le` are both required for alpha. Every
+render script also passes `--muted`: Remotion otherwise writes a silent audio
+track into each clip, and the graphics layers must not carry audio — the
+speaker's voice lives on the footage track underneath.
+
+Before
 rendering, open `Overlay` in Studio and toggle the checkerboard — if you see a
 solid background, something in the tree gained a fill and the render will be
 opaque.
